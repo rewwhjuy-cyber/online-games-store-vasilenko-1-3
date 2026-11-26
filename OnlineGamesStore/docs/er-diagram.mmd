@@ -1,0 +1,63 @@
+erDiagram
+    USERS ||--o{ ORDERS : places
+    USERS ||--o{ CART_ITEMS : owns
+    USERS ||--o{ REFRESH_TOKENS : receives
+    USERS ||--o{ AUDIT_LOGS : performs
+    CATEGORIES ||--o{ GAMES : groups
+    GAMES ||--o{ CART_ITEMS : appears_in
+    ORDERS ||--|{ ORDER_ITEMS : contains
+    GAMES ||--o{ ORDER_ITEMS : snapshots
+
+    USERS {
+      bigint id PK
+      varchar name
+      varchar email UK
+      text password_hash
+      varchar role
+    }
+    CATEGORIES {
+      bigint id PK
+      varchar name UK
+    }
+    GAMES {
+      bigint id PK
+      bigint category_id FK
+      varchar title
+      bigint price_cents
+      int stock
+      boolean is_active
+    }
+    CART_ITEMS {
+      bigint user_id PK,FK
+      bigint game_id PK,FK
+      int quantity
+    }
+    ORDERS {
+      bigint id PK
+      bigint user_id FK
+      varchar status
+      bigint total_cents
+    }
+    ORDER_ITEMS {
+      bigint id PK
+      bigint order_id FK
+      bigint game_id FK
+      varchar game_title
+      int quantity
+      bigint unit_price_cents
+    }
+    REFRESH_TOKENS {
+      bigint id PK
+      bigint user_id FK
+      char token_hash UK
+      timestamptz expires_at
+      timestamptz revoked_at
+    }
+    AUDIT_LOGS {
+      bigint id PK
+      bigint actor_id FK
+      varchar action
+      varchar entity
+      bigint entity_id
+      jsonb details
+    }
